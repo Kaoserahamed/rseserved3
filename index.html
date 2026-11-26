@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Cinderhold</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <!-- Top HUD -->
+      <div id="hud" class="hud">
+        <div class="res" data-res="ember"><span class="dot ember"></span><span id="ember-val">0</span><span class="cap" id="ember-cap">/0</span></div>
+        <div class="res" data-res="ore"><span class="dot ore"></span><span id="ore-val">0</span><span class="cap" id="ore-cap">/0</span></div>
+        <div class="res" data-res="void"><span class="dot void"></span><span id="void-val">0</span><span class="cap" id="void-cap">/0</span></div>
+        <div class="spacer"></div>
+        <div class="chip" id="builders-chip">Builders 0/0</div>
+        <div class="chip" id="trophies-chip">Trophies 0</div>
+        <div class="chip" id="keep-chip">Keep 1</div>
+      </div>
+
+      <!-- Battle HUD -->
+      <div id="battle-hud" class="hud battle hidden">
+        <div class="chip" id="destruction-chip">Destruction 0%</div>
+        <div class="chip" id="timer-chip">3:00</div>
+        <div class="spacer"></div>
+        <button class="btn danger" id="end-battle">End</button>
+      </div>
+
+      <!-- Deploy bar (battle) -->
+      <div id="deploybar" class="deploybar hidden"></div>
+
+      <!-- Bottom action bar -->
+      <div id="actionbar" class="actionbar">
+        <button class="abtn" data-panel="build"><span class="ico">🏗</span>Build</button>
+        <button class="abtn" data-panel="army"><span class="ico">⚔</span>Army</button>
+        <button class="abtn primary" data-panel="attack"><span class="ico">🔥</span>Attack</button>
+        <button class="abtn" data-panel="profile"><span class="ico">🛡</span>Profile</button>
+        <button class="abtn" data-panel="settings"><span class="ico">⚙</span>Settings</button>
+      </div>
+
+      <!-- Floating collect-all -->
+      <button id="collect-all" class="fab" title="Collect all">Collect All</button>
+
+      <!-- Toast -->
+      <div id="toasts" class="toasts"></div>
+
+      <!-- Panels -->
+      <div id="panel-build" class="panel hidden">
+        <div class="panel-head"><h2>Build</h2><button class="close" data-close>✕</button></div>
+        <div class="panel-body" id="build-list"></div>
+      </div>
+
+      <div id="panel-army" class="panel hidden">
+        <div class="panel-head"><h2>Warband</h2><button class="close" data-close>✕</button></div>
+        <div class="panel-body">
+          <div class="capbar"><span id="army-cap-label">Capacity 0/0</span><div class="capbar-track"><div id="army-cap-fill"></div></div></div>
+          <div id="army-list" class="list"></div>
+          <h3>Training Queue</h3>
+          <div id="queue-list" class="list"></div>
+        </div>
+      </div>
+
+      <div id="panel-attack" class="panel hidden">
+        <div class="panel-head"><h2>Choose a Rival Hold</h2><button class="close" data-close>✕</button></div>
+        <div class="panel-body" id="attack-list"></div>
+        <p class="fineprint">Opponents are simulated villages, not real players.</p>
+      </div>
+
+      <div id="panel-results" class="panel hidden">
+        <div class="panel-head"><h2 id="results-title">Battle Result</h2><button class="close" data-close>✕</button></div>
+        <div class="panel-body" id="results-body"></div>
+      </div>
+
+      <div id="panel-profile" class="panel hidden">
+        <div class="panel-head"><h2>Warden Profile</h2><button class="close" data-close>✕</button></div>
+        <div class="panel-body" id="profile-body"></div>
+      </div>
+
+      <div id="panel-settings" class="panel hidden">
+        <div class="panel-head"><h2>Settings</h2><button class="close" data-close>✕</button></div>
+        <div class="panel-body">
+          <label class="row"><span>Sound</span><input type="checkbox" id="sound-toggle" checked /></label>
+          <label class="row"><span>Simulate a raid on my village</span><button class="btn" id="sim-raid">Raid me</button></label>
+          <hr />
+          <button class="btn danger" id="reset-save">Reset Save</button>
+          <p class="fineprint">Cinderhold is an original game. No Clash of Clans assets or code are used.</p>
+        </div>
+      </div>
+
+      <!-- Building info -->
+      <div id="panel-building" class="panel small hidden">
+        <div class="panel-head"><h2 id="b-name">Building</h2><button class="close" data-close>✕</button></div>
+        <div class="panel-body" id="b-body"></div>
+      </div>
+
+      <div id="tooltip" class="tooltip hidden"></div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

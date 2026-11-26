@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Local save data (if any test writes to disk)
+*.save.tmp

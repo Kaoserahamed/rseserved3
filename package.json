@@ -1,0 +1,16 @@
+{
+  "name": "cinderhold",
+  "version": "0.1.0",
+  "description": "Cinderhold — an original village-building, resource-management and tactical-raid game (independent implementation).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node tools/server.js",
+    "test": "node --test test/",
+    "assets": "node tools/assets/generate-assets.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
